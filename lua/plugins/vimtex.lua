@@ -103,26 +103,6 @@ return {
     vim.cmd([[ let g:vimtex_syntax_conceal_disable = 1 ]])
     -- vim.g.vimtex_syntax_conceal_default = 0
     --
-    vim.api.nvim_create_autocmd("User", {
-      pattern = "VimtexEventCompileFailed",
-      callback = function()
-        local win = vim.api.nvim_get_current_win()
-        local buf = vim.api.nvim_win_get_buf(win)
-
-        local output = vim.fn.eval([[get(get(get(b:, 'vimtex', {}), 'compiler', {}), 'output', '')]])
-
-        if
-          output ~= ""
-          and vim.fn.fnamemodify(vim.api.nvim_buf_get_name(buf), ":p") == vim.fn.fnamemodify(output, ":p")
-        then
-          vim.schedule(function()
-            if vim.api.nvim_win_is_valid(win) then
-              vim.api.nvim_win_close(win, true)
-            end
-          end)
-        end
-      end,
-    })
     -- Keybindings
     local map = vim.keymap.set
     map("n", "<C-A-b>", "<Cmd>wa<CR><Cmd>VimtexCompileSS<CR>")
