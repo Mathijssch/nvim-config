@@ -124,7 +124,15 @@ return {
 
     local function wordcount()
       if vf.expand("%:e") == "tex" then
-        return va.nvim_buf_get_var(0, "words")
+        local words = vim.b.words or ""
+        local mode = vf.mode()
+        if mode == "v" or mode == "V" or mode == "\22" then
+          local total = words:match("^(%d+)")
+          if total then
+            return string.format("%d/%s words", vf.wordcount().visual_words or 0, total)
+          end
+        end
+        return words
       else
         return ""
       end
